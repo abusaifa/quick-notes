@@ -1,0 +1,22 @@
+<div class="card auth-box">
+  <h2>{{ isRegisterMode ? 'Create Account' : 'Login to QuickNotes' }}</h2>
+
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+
+  <div *ngIf="isRegisterMode">
+    <input type="text" placeholder="First Name" [(ngModel)]="firstName">
+    <input type="text" placeholder="Last Name" [(ngModel)]="lastName">
+  </div>
+
+  <input type="email" placeholder="Email" [(ngModel)]="email">
+  <input type="password" placeholder="Password" [(ngModel)]="password">
+
+  <button (click)="submit()" [disabled]="!email || !password">
+    {{ isRegisterMode ? 'Register' : 'Login' }}
+  </button>
+
+  <p class="switch-link" (click)="toggleMode()">
+    {{ isRegisterMode ? 'Already have an account? Login' : 'New here? Create an account' }}
+  </p>
+</div>

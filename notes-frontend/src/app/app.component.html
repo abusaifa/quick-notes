@@ -1,0 +1,12 @@
+<nav class="navbar">
+  <span class="brand">QuickNotes</span>
+  <div class="nav-links">
+    <a routerLink="/notes" *ngIf="authService.isLoggedIn()">My Notes</a>
+    <a routerLink="/login" *ngIf="!authService.isLoggedIn()">Login</a>
+    <button class="danger" *ngIf="authService.isLoggedIn()" (click)="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container">
+  <router-outlet></router-outlet>
+</div>

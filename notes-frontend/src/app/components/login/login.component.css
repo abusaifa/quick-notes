@@ -1,0 +1,29 @@
+.auth-box {
+  max-width: 400px;
+  margin: 40px auto;
+}
+
+.auth-box h2 {
+  margin-bottom: 16px;
+  color: #3b2d7d;
+}
+
+.auth-box button {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.success {
+  color: #2e9e6f;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.switch-link {
+  margin-top: 14px;
+  text-align: center;
+  color: #3b2d7d;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: underline;
+}

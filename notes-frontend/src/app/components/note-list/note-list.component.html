@@ -1,0 +1,35 @@
+<div class="card">
+  <h2>Welcome, {{ userName }} — Add a Note</h2>
+  <input type="text" placeholder="Note title" [(ngModel)]="title">
+  <textarea rows="2" placeholder="Write your note..." [(ngModel)]="content"></textarea>
+  <button class="secondary" (click)="addNote()" [disabled]="!title.trim()">Save Note</button>
+</div>
+
+<p *ngIf="loading">Loading notes...</p>
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<div *ngIf="!loading && !errorMessage">
+  <p class="meta">Total Notes: {{ totalElements }}</p>
+
+  <p *ngIf="notes.length === 0" class="card">No notes yet. Add your first note above!</p>
+
+  <div class="card note-item" *ngFor="let note of notes">
+    <div class="note-header">
+      <h3>{{ note.title }}</h3>
+      <span class="badge" *ngIf="note.pinned">Pinned</span>
+    </div>
+    <p class="note-body">{{ note.content }}</p>
+    <div class="actions">
+      <button (click)="togglePin(note)">
+        {{ note.pinned ? 'Unpin' : 'Pin' }}
+      </button>
+      <button class="danger" (click)="deleteNote(note)">Delete</button>
+    </div>
+  </div>
+
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button (click)="previousPage()" [disabled]="pageNumber === 0">Previous</button>
+    <span>Page {{ pageNumber + 1 }} of {{ totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="pageNumber + 1 >= totalPages">Next</button>
+  </div>
+</div>
